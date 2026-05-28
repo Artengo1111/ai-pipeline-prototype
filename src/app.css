@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-canvas: #f5f6f8;
+  --bg-panel: #ffffff;
+  --bg-card: #f8f9fb;
+  --bg-card-hover: #f0f3f8;
+  --border: #e4e8ef;
+  --border-accent: #c7d0de;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --accent-func: #4f46e5;
+  --accent-input: #64748b;
+  --accent-knowledge: #0d9488;
+}
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-func      { background: #ede9fe; color: #4f46e5; border: 1px solid #ddd6fe; }
+.badge-input     { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.badge-knowledge { background: #f0fdfa; color: #0d9488; border: 1px solid #99f6e4; }
+.badge-premium   { background: #fdf4ff; color: #7c3aed; border: 1px solid #e9d5ff; }
+
+/* Force handles to card edges */
+.svelte-flow__handle {
+  position: absolute !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  border: 2px solid #fff !important;
+}
+.svelte-flow__handle-right {
+  right: -5px !important;
+  left: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+.svelte-flow__handle-left {
+  left: -5px !important;
+  right: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+.fn-node  .svelte-flow__handle { background: #4f46e5 !important; box-shadow: 0 0 0 1px #c7d2fe !important; }
+.in-node  .svelte-flow__handle { background: #64748b !important; box-shadow: 0 0 0 1px #cbd5e1 !important; }
+.kn-node  .svelte-flow__handle { background: #0d9488 !important; box-shadow: 0 0 0 1px #99f6e4 !important; }
+.out-node .svelte-flow__handle { background: #059669 !important; box-shadow: 0 0 0 1px #a7f3d0 !important; }
